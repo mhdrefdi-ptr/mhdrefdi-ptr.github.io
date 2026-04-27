@@ -1,0 +1,449 @@
+---
+import { getCollection } from "astro:content";
+
+const [workEntry] = await getCollection("work");
+const projects = workEntry?.data.projects ?? [];
+
+function normalizeLink(link?: string) {
+  if (!link) return "#";
+  if (
+    link.startsWith("http://") ||
+    link.startsWith("https://") ||
+    link.startsWith("/")
+  )
+    return link;
+  if (link.startsWith("www.")) return `https://${link}`;
+  return `https://${link}`;
+}
+---
+
+<!-- ==================== PRELOADER ==================== -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-name"><span>M. Refdi Pasaribu</span></div>
+  <div class="pl-bar-wrap"><div class="pl-bar" id="plBar"></div></div>
+</div>
+
+<!-- ==================== CURSOR ==================== -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <!-- Miro-style: arrow tip + Guest pill -->
+  <div class="cursor-arrow">
+    <svg
+      width="22"
+      height="26"
+      viewBox="0 0 22 26"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M2 2L2 21L6.8 16.2L10.4 24L13.4 22.6L9.8 14.8L17 14.8L2 2Z"
+        fill="white"
+        stroke="#0C0C0B"
+        stroke-width="1.4"
+        stroke-linejoin="round"
+        stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <div class="cursor-label" id="cursorLabel">
+    <span class="cursor-label-dot"></span>
+    <span id="cursorLabelText">Guest</span>
+  </div>
+</div>
+
+<!-- ==================== NAV ==================== -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">mhdrefdi</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle colour scheme">
+      <span class="t-icon" id="tIcon">◐</span>
+      <span id="tLabel">Light</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== HERO ==================== -->
+  <section id="hero">
+    <p class="hero-eyebrow"><span>Fullstack Engineer</span></p>
+
+    <h1 class="hero-title">
+      <span class="tl"><span>M. Refdi</span></span>
+      <span class="tl"><span>Pasa&shy;ribu</span></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        <span
+          >North Sumatra raised, enterprise-driven. Full-stack Engineer with
+          experience in web technology and enterprise applications, building
+          scalable digital solutions with a professional and strategic mindset.</span
+        >
+      </p>
+      <div class="hero-right">
+        <div class="pill available">
+          <span class="pill-dot"></span>Available for Freelence
+        </div>
+        <div class="pill">Medan, Indonesia</div>
+        <div class="pill">Laravel Enthusiast</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="sh-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ==================== MARQUEE ==================== -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="mq-item">Fullstack Engineer</span>
+      <span class="mq-item">Laravel Expert</span>
+      <span class="mq-item">PHP Architecture</span>
+      <span class="mq-item">Vue.js Development</span>
+      <span class="mq-item">PostgreSQL</span>
+      <span class="mq-item">MySQL</span>
+      <span class="mq-item">AppSheet Solutions</span>
+      <span class="mq-item">Metabase Dashboard</span>
+      <span class="mq-item">API Integration</span>
+      <span class="mq-item">System Automation</span>
+      <span class="mq-item">Business Process Optimization</span>
+      <span class="mq-item">Internal Tools Builder</span>
+      <span class="mq-item">Web Application Development</span>
+      <span class="mq-item">Backend Engineering</span>
+      <span class="mq-item">Problem Solver</span>
+      <span class="mq-item">Scalable Systems</span>
+      <span class="mq-item">Digital Transformation</span>
+      <span class="mq-item">Performance Optimization</span>
+      <span class="mq-item">Clean Code</span>
+      <span class="mq-item">Developer Mindset</span>
+
+      <!-- duplicate for seamless marquee -->
+      <span class="mq-item">Fullstack Engineer</span>
+      <span class="mq-item">Laravel Expert</span>
+      <span class="mq-item">PHP Architecture</span>
+      <span class="mq-item">Vue.js Development</span>
+      <span class="mq-item">PostgreSQL</span>
+      <span class="mq-item">MySQL</span>
+      <span class="mq-item">AppSheet Solutions</span>
+      <span class="mq-item">Metabase Dashboard</span>
+      <span class="mq-item">API Integration</span>
+      <span class="mq-item">System Automation</span>
+      <span class="mq-item">Business Process Optimization</span>
+      <span class="mq-item">Internal Tools Builder</span>
+      <span class="mq-item">Web Application Development</span>
+      <span class="mq-item">Backend Engineering</span>
+      <span class="mq-item">Problem Solver</span>
+      <span class="mq-item">Scalable Systems</span>
+      <span class="mq-item">Digital Transformation</span>
+      <span class="mq-item">Performance Optimization</span>
+      <span class="mq-item">Clean Code</span>
+      <span class="mq-item">Developer Mindset</span>
+    </div>
+  </div>
+
+  <!-- ==================== WORK ==================== -->
+  <section id="work">
+    <div class="s-header">
+      <div>
+        <p class="s-label">Selected Projects</p>
+        <h2 class="s-title"><span class="tl"><span>Work</span></span></h2>
+      </div>
+    </div>
+
+    <div class="projects">
+      {
+        projects.map((project, index) => (
+          <a
+            class="pcard"
+            data-index={index}
+            href={normalizeLink(project.link)}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="cursor:none;"
+          >
+            <div class="pcard-inner">
+              <div class="pcard-info">
+                <div class="pcard-top">
+                  <span class="pnum">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <div class="pcard-mid">
+                  <p class="pyear">{project.year}</p>
+                  <h3 class="pname">{project.name}</h3>
+                  <div class="tags">
+                    {project.tags.map((tag) => (
+                      <span class="tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div class="pcard-vis">
+                <div class="pcard-bg" />
+                {project.image ? (
+                  <>
+                    <img
+                      class="pcard-img"
+                      src={project.image}
+                      alt={`${project.name} case study cover`}
+                    />
+                    <div class="pcard-img-overlay" />
+                  </>
+                ) : null}
+                <div class="p-arrow" aria-hidden="true" style="z-index:3;">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div
+      class="pdf-strip"
+      style="margin-top:48px;padding-top:48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;"
+    >
+      <div>
+        <p
+          style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;"
+        >
+          Interested in my work?
+        </p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+          Feel free to contact me on WhatsApp to request the PDF and discuss how
+          I can help your business with web technology and digital solutions.
+        </p>
+      </div>
+      <a
+        href="https://wa.me/6281377262298?text=Hi%20Refdi%2C%20I%20would%20like%20to%20request%20your%20portfolio%20PDF%20and%20discuss%20potential%20collaboration."
+        target="_blank"
+        rel="noopener"
+        class="cv-btn"
+      >
+        Contact Me
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 14 14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 12L12 2M12 2H4M12 2V10"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about">
+    <div class="s-header">
+      <div>
+        <p class="s-label">My story</p>
+        <h2 class="s-title"><span class="tl"><span>About</span></span></h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>
+          <strong>Seven years of experience in web development</strong>,
+          primarily using Laravel, with additional expertise in network
+          infrastructure and business-focused digital solutions.
+        </p>
+
+        <p>
+          <strong>My approach is solution-driven and efficiency-focused.</strong
+          > I believe technology should simplify operations, reduce unnecessary costs,
+          and create measurable business value.
+        </p>
+
+        <p>
+          <strong>I work across the full implementation scope,</strong> from analyzing
+          business needs to delivering ready-to-use solutions using AppSheet for rapid
+          deployment and Metabase for instant dashboards and reporting.
+        </p>
+
+        <p>
+          <strong>With an IT consultant mindset,</strong> I help businesses choose
+          the right technology for the right problem, balancing performance, speed,
+          cost efficiency, and long-term sustainability.
+        </p>
+
+        <a
+          href="/CV_Muhammad_Refdi_Pasaribu.pdf"
+          target="_blank"
+          rel="noopener"
+          class="cv-btn"
+          style="margin-top:20px;"
+        >
+          View CV
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 14 14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12L12 2M12 2H4M12 2V10"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="about-side">
+        <div>
+          <h3 class="detail-h">Experience</h3>
+          <ul class="exp-list">
+            <li class="exp-item">
+              <div class="ei-l">
+                <span class="ei-co">Barumun Palma Nauli</span>
+                <span class="ei-role">Software Developer</span>
+              </div>
+              <span class="ei-yr">2026 - Present</span>
+            </li>
+
+            <li class="exp-item">
+              <div class="ei-l">
+                <span class="ei-co">CV Mujio Punakawan</span>
+                <span class="ei-role">Web Developer</span>
+              </div>
+              <span class="ei-yr">2021 - 2026</span>
+            </li>
+
+            <li class="exp-item">
+              <div class="ei-l">
+                <span class="ei-co">SkillFactory.id</span>
+                <span class="ei-role">Frontend Web Developer</span>
+              </div>
+              <span class="ei-yr">2022</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="detail-h">Certifications</h3>
+          <ul class="awards-list">
+            <li class="award-item">
+              <div class="aw-l">
+                <span class="aw-title"
+                  >RH124: Red Hat Enterprise Linux System Administration I</span
+                >
+                <span class="aw-issuer"
+                  >Red Hat Academy · Universitas Mikroskil</span
+                >
+              </div>
+              <span class="aw-yr">Jul 2025</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="detail-h">Skills</h3>
+          <div class="skills-row">
+            <span class="skill-pill">Laravel Development</span>
+            <span class="skill-pill">Full-Stack Development</span>
+            <span class="skill-pill">Web Application Development</span>
+            <span class="skill-pill">Enterprise Applications</span>
+            <span class="skill-pill">Network Infrastructure</span>
+            <span class="skill-pill">AppSheet Development</span>
+            <span class="skill-pill">Metabase Dashboard</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Database Management</span>
+            <span class="skill-pill">WordPress</span>
+            <span class="skill-pill">Search Engine Optimization</span>
+            <span class="skill-pill">Vue.js</span>
+            <span class="skill-pill">Business Process Automation</span>
+            <span class="skill-pill">Cost Efficiency Strategy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+      <p class="s-label">Get in touch</p>
+
+      <div class="contact-headline">
+        <span class="tl"><span>Say hi!</span></span>
+        <span class="tl">
+          <span
+            ><a href="mailto:mhdrefdi@proton.me" data-cursor="hi"
+              >Let's talk <svg
+                width="0.7em"
+                height="0.7em"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                style="display:inline-block;vertical-align:middle;margin-bottom:0.12em;"
+                ><path
+                  d="M3 15L15 3M15 3H5M15 3V13"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path></svg
+              ></a
+            ></span
+          >
+        </span>
+      </div>
+
+      <div class="contact-footer">
+        <div class="cf-left">
+          <div class="cf-email-row">
+            <p>mhdrefdi@proton.me</p>
+            <button
+              class="copy-btn"
+              id="copyEmailBtn"
+              aria-label="Copy email address"
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 13 13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4.5" y="4.5" width="7" height="7" rx="1.2"></rect>
+                <path d="M1.5 8.5V2.5a1 1 0 0 1 1-1h6"></path>
+              </svg>
+            </button>
+          </div>
+          <p>Medan, Indonesia</p>
+        </div>
+        <div class="cf-right">
+          <a href="mailto:mhdrefdi@proton.me" data-cursor="hi">Email</a>
+          <a
+            href="https://www.linkedin.com/in/mhdrefdi/"
+            target="_blank"
+            rel="noopener"
+            data-cursor="hi">LinkedIn</a
+          >
+        </div>
+      </div>
+
+      <p class="copy">© 2026 M. Refdi Pasaribu · Fullstack Engineer</p>
+    </section>
+  </section>
+
+  <!-- ==================== SCRIPTS ==================== -->
+</main>
