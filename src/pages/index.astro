@@ -1,13 +1,10 @@
 ---
 import DvdrodLayout from "../layouts/DvdrodLayout.astro";
 import HomeBody from "../components/dvdrod/pages/HomeBody.astro";
+import styles from "../generated/dvdrod/styles/index.css?raw";
 import script from "../generated/dvdrod/scripts/index.js?raw";
 ---
 
-<DvdrodLayout
-  title={"M. Refdi Pasaribu — Fullstack Engineer"}
-  description={"Fullstack Engineer portfolio of M. Refdi Pasaribu. Seven years of experience in web development."}
-  script={script}
->
+<DvdrodLayout title={"M. Refdi Pasaribu — Fullstack Engineer"} description={"Fullstack Engineer portfolio of M. Refdi Pasaribu. Eight years of experience across banking, fitness, streaming and food tech. Currently open to new opportunities."} styles={styles} script={script}>
   <HomeBody />
 </DvdrodLayout>
