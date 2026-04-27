@@ -3,6 +3,28 @@ import { getCollection } from "astro:content";
 
 const [workEntry] = await getCollection("work");
 const projects = workEntry?.data.projects ?? [];
+const marqueeItems = [
+  "Fullstack Engineer",
+  "Laravel Expert",
+  "PHP Architecture",
+  "Vue.js Development",
+  "PostgreSQL",
+  "MySQL",
+  "AppSheet Solutions",
+  "Metabase Dashboard",
+  "API Integration",
+  "System Automation",
+  "Business Process Optimization",
+  "Internal Tools Builder",
+  "Web Application Development",
+  "Backend Engineering",
+  "Problem Solver",
+  "Scalable Systems",
+  "Digital Transformation",
+  "Performance Optimization",
+  "Clean Code",
+  "Developer Mindset",
+];
 
 function normalizeLink(link?: string) {
   if (!link) return "#";
@@ -18,15 +40,23 @@ function normalizeLink(link?: string) {
 ---
 
 <!-- ==================== PRELOADER ==================== -->
-<div id="preloader" aria-hidden="true">
-  <div class="pl-name"><span>M. Refdi Pasaribu</span></div>
-  <div class="pl-bar-wrap"><div class="pl-bar" id="plBar"></div></div>
+<div
+  id="preloader"
+  class="fixed inset-0 z-[9000] flex flex-col items-center justify-center gap-5 bg-stone-100 dark:bg-[#0C0C0B]"
+  aria-hidden="true"
+>
+  <div class="pl-name overflow-hidden text-center font-display text-[clamp(32px,6vw,72px)] font-extrabold tracking-[-0.045em]">
+    <span class="inline-block translate-y-[110%]">M. Refdi Pasaribu</span>
+  </div>
+  <div class="pl-bar-wrap h-px w-40 overflow-hidden bg-zinc-300 dark:bg-white/10">
+    <div class="pl-bar h-full w-0 bg-zinc-900 transition-[width] duration-900 ease-[cubic-bezier(0.76,0,0.24,1)] dark:bg-zinc-100" id="plBar"></div>
+  </div>
 </div>
 
 <!-- ==================== CURSOR ==================== -->
-<div class="cursor" id="cursor" aria-hidden="true">
+<div class="cursor fixed left-0 top-0 z-[9999] opacity-0 will-change-transform" id="cursor" aria-hidden="true">
   <!-- Miro-style: arrow tip + Guest pill -->
-  <div class="cursor-arrow">
+  <div class="cursor-arrow absolute left-0 top-0 h-[26px] w-[22px] transition duration-200 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.45))]">
     <svg
       width="22"
       height="26"
@@ -43,157 +73,158 @@ function normalizeLink(link?: string) {
         stroke-linecap="round"></path>
     </svg>
   </div>
-  <div class="cursor-label" id="cursorLabel">
-    <span class="cursor-label-dot"></span>
-    <span id="cursorLabelText">Guest</span>
+  <div class="cursor-label absolute left-4 top-[18px] flex items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-900 px-2 py-1 text-[11px] font-semibold tracking-[0.04em] text-zinc-100 shadow-[0_2px_8px_rgba(0,0,0,0.35),inset_0_0_0_1px_rgba(255,255,255,0.07)] transition-all duration-200 ease-out" id="cursorLabel">
+    <span class="cursor-label-dot h-1.5 w-1.5 rounded-full bg-orange-600"></span>
+    <span id="cursorLabelText" class="transition-opacity duration-150">Guest</span>
   </div>
 </div>
 
 <!-- ==================== NAV ==================== -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">mhdrefdi</a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+<nav
+  id="nav"
+  class="fixed left-0 right-0 top-0 z-[200] flex items-center justify-between px-5 py-4 transition-all duration-500 ease-out md:px-11 md:py-[22px] [&.scrolled]:top-4 [&.scrolled]:left-[6%] [&.scrolled]:right-[6%] md:[&.scrolled]:left-[22%] md:[&.scrolled]:right-[22%] [&.scrolled]:rounded-full [&.scrolled]:bg-stone-100/85 [&.scrolled]:px-6 [&.scrolled]:py-3 [&.scrolled]:shadow-[0_4px_24px_rgba(0,0,0,0.1)] [&.scrolled]:backdrop-blur-xl dark:[&.scrolled]:bg-[#0C0C0B]/80 dark:[&.scrolled]:shadow-[0_4px_24px_rgba(0,0,0,0.25)]"
+>
+  <a href="#hero" class="nav-logo font-display text-[15px] font-extrabold tracking-[-0.02em]">mhdrefdi</a>
+  <div class="nav-right flex items-center gap-4 md:gap-9">
+    <ul class="nav-links hidden gap-7 md:flex">
+      <li>
+        <a
+          href="#work"
+          class="relative text-[11px] uppercase tracking-[0.1em] text-zinc-600 transition-colors hover:text-zinc-900 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          Work
+        </a>
+      </li>
+      <li>
+        <a
+          href="#about"
+          class="relative text-[11px] uppercase tracking-[0.1em] text-zinc-600 transition-colors hover:text-zinc-900 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          About
+        </a>
+      </li>
+      <li>
+        <a
+          href="#contact"
+          class="relative text-[11px] uppercase tracking-[0.1em] text-zinc-600 transition-colors hover:text-zinc-900 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          Contact
+        </a>
+      </li>
     </ul>
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle colour scheme">
-      <span class="t-icon" id="tIcon">◐</span>
+    <button
+      class="theme-btn inline-flex items-center gap-2 rounded-full border border-zinc-300 px-3 py-1.5 text-[11px] uppercase tracking-[0.08em] text-zinc-600 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-zinc-100 dark:border-white/10 dark:text-zinc-400 dark:hover:border-zinc-100 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
+      id="themeBtn"
+      aria-label="Toggle colour scheme"
+    >
+      <span class="t-icon text-[13px]" id="tIcon">◐</span>
       <span id="tLabel">Light</span>
     </button>
   </div>
 </nav>
 
-<main>
+<main class="relative">
   <!-- ==================== HERO ==================== -->
-  <section id="hero">
-    <p class="hero-eyebrow"><span>Fullstack Engineer</span></p>
+  <section
+    id="hero"
+    class="relative flex min-h-[100svh] flex-col justify-end px-5 pb-[max(56px,calc(56px+env(safe-area-inset-bottom)))] md:px-11"
+  >
+    <p class="hero-eyebrow mb-5 overflow-hidden text-[11px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-500">
+      <span class="inline-block translate-y-[110%]">Fullstack Engineer</span>
+    </p>
 
-    <h1 class="hero-title">
-      <span class="tl"><span>M. Refdi</span></span>
-      <span class="tl"><span>Pasa&shy;ribu</span></span>
+    <h1 class="hero-title mb-12 font-display text-[clamp(72px,12vw,176px)] font-extrabold leading-[0.88] tracking-[-0.05em]">
+      <span class="tl block overflow-hidden"><span class="block translate-y-[110%]">M. Refdi</span></span>
+      <span class="tl block overflow-hidden"><span class="block translate-y-[110%]">Pasa&shy;ribu</span></span>
     </h1>
 
-    <div class="hero-bottom">
-      <p class="hero-desc">
+    <div class="hero-bottom flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <p class="hero-desc max-w-[360px] text-[15px] font-light leading-[1.65] text-zinc-600 dark:text-zinc-400">
         <span
           >North Sumatra raised, enterprise-driven. Full-stack Engineer with
           experience in web technology and enterprise applications, building
           scalable digital solutions with a professional and strategic mindset.</span
         >
       </p>
-      <div class="hero-right">
-        <div class="pill available">
-          <span class="pill-dot"></span>Available for Freelence
+      <div class="hero-right flex flex-col items-start gap-2 md:items-end">
+        <div class="pill available inline-flex items-center gap-2 rounded-full border border-emerald-600/35 px-3.5 py-2 text-[11px] uppercase tracking-[0.09em] text-emerald-700 dark:text-emerald-400">
+          <span class="pill-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Available for Freelence
         </div>
-        <div class="pill">Medan, Indonesia</div>
-        <div class="pill">Laravel Enthusiast</div>
+        <div class="pill inline-flex items-center gap-2 rounded-full border border-zinc-300 px-3.5 py-2 text-[11px] uppercase tracking-[0.09em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Medan, Indonesia</div>
+        <div class="pill inline-flex items-center gap-2 rounded-full border border-zinc-300 px-3.5 py-2 text-[11px] uppercase tracking-[0.09em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Laravel Enthusiast</div>
       </div>
     </div>
 
-    <div class="scroll-hint" aria-hidden="true">
-      <div class="sh-line"></div>
+    <div class="scroll-hint pointer-events-none absolute bottom-6 right-5 flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-zinc-500 opacity-0 md:right-11">
+      <div class="sh-line h-px w-9 bg-zinc-400 dark:bg-zinc-600"></div>
       <span>Scroll</span>
     </div>
   </section>
 
   <!-- ==================== MARQUEE ==================== -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="mq-item">Fullstack Engineer</span>
-      <span class="mq-item">Laravel Expert</span>
-      <span class="mq-item">PHP Architecture</span>
-      <span class="mq-item">Vue.js Development</span>
-      <span class="mq-item">PostgreSQL</span>
-      <span class="mq-item">MySQL</span>
-      <span class="mq-item">AppSheet Solutions</span>
-      <span class="mq-item">Metabase Dashboard</span>
-      <span class="mq-item">API Integration</span>
-      <span class="mq-item">System Automation</span>
-      <span class="mq-item">Business Process Optimization</span>
-      <span class="mq-item">Internal Tools Builder</span>
-      <span class="mq-item">Web Application Development</span>
-      <span class="mq-item">Backend Engineering</span>
-      <span class="mq-item">Problem Solver</span>
-      <span class="mq-item">Scalable Systems</span>
-      <span class="mq-item">Digital Transformation</span>
-      <span class="mq-item">Performance Optimization</span>
-      <span class="mq-item">Clean Code</span>
-      <span class="mq-item">Developer Mindset</span>
-
-      <!-- duplicate for seamless marquee -->
-      <span class="mq-item">Fullstack Engineer</span>
-      <span class="mq-item">Laravel Expert</span>
-      <span class="mq-item">PHP Architecture</span>
-      <span class="mq-item">Vue.js Development</span>
-      <span class="mq-item">PostgreSQL</span>
-      <span class="mq-item">MySQL</span>
-      <span class="mq-item">AppSheet Solutions</span>
-      <span class="mq-item">Metabase Dashboard</span>
-      <span class="mq-item">API Integration</span>
-      <span class="mq-item">System Automation</span>
-      <span class="mq-item">Business Process Optimization</span>
-      <span class="mq-item">Internal Tools Builder</span>
-      <span class="mq-item">Web Application Development</span>
-      <span class="mq-item">Backend Engineering</span>
-      <span class="mq-item">Problem Solver</span>
-      <span class="mq-item">Scalable Systems</span>
-      <span class="mq-item">Digital Transformation</span>
-      <span class="mq-item">Performance Optimization</span>
-      <span class="mq-item">Clean Code</span>
-      <span class="mq-item">Developer Mindset</span>
+  <div class="marquee-wrap overflow-hidden border-y border-zinc-300/70 py-4 dark:border-white/10" aria-hidden="true">
+    <div class="marquee-track flex w-max animate-marquee items-center gap-3">
+      {[...marqueeItems, ...marqueeItems].map((item) => (
+        <span class="mq-item inline-flex rounded-full border border-zinc-300/80 px-3 py-1 text-[11px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">
+          {item}
+        </span>
+      ))}
     </div>
   </div>
 
   <!-- ==================== WORK ==================== -->
-  <section id="work">
-    <div class="s-header">
+  <section id="work" class="px-5 py-20 md:px-11 md:py-28">
+    <div class="s-header mb-10">
       <div>
-        <p class="s-label">Selected Projects</p>
-        <h2 class="s-title"><span class="tl"><span>Work</span></span></h2>
+        <p class="s-label mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">Selected Projects</p>
+        <h2 class="s-title font-display text-[clamp(40px,6vw,74px)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+          <span class="tl block overflow-hidden"><span class="block translate-y-[110%]">Work</span></span>
+        </h2>
       </div>
     </div>
 
-    <div class="projects">
+    <div class="projects grid gap-5">
       {
         projects.map((project, index) => (
           <a
-            class="pcard"
+            class="pcard group block overflow-hidden rounded-2xl border border-zinc-300/70 bg-white/50 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-400/80 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20"
             data-index={index}
             href={normalizeLink(project.link)}
             target="_blank"
             rel="noopener noreferrer"
-            style="cursor:none;"
           >
-            <div class="pcard-inner">
-              <div class="pcard-info">
+            <div class="pcard-inner flex min-h-[270px] flex-col md:grid md:grid-cols-[1.1fr_0.9fr]">
+              <div class="pcard-info flex flex-col justify-between p-6 md:p-8">
                 <div class="pcard-top">
-                  <span class="pnum">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="pnum text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-500">{String(index + 1).padStart(2, "0")}</span>
                 </div>
-                <div class="pcard-mid">
-                  <p class="pyear">{project.year}</p>
-                  <h3 class="pname">{project.name}</h3>
-                  <div class="tags">
+                <div class="pcard-mid space-y-3">
+                  <p class="pyear text-xs uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-500">{project.year}</p>
+                  <h3 class="pname max-w-[36ch] font-display text-[clamp(24px,3vw,38px)] font-bold leading-[1.04] tracking-[-0.03em]">
+                    {project.name}
+                  </h3>
+                  <div class="tags flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <span class="tag">{tag}</span>
+                      <span class="tag rounded-full border border-zinc-300/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 </div>
               </div>
-              <div class="pcard-vis">
-                <div class="pcard-bg" />
+              <div class="pcard-vis relative min-h-[220px] overflow-hidden border-t border-zinc-300/70 md:border-l md:border-t-0 dark:border-white/10">
+                <div class="pcard-bg absolute inset-0 bg-[radial-gradient(120%_120%_at_10%_10%,#4ade80_0%,#16a34a_30%,#052e16_100%)] opacity-85" />
                 {project.image ? (
                   <>
                     <img
-                      class="pcard-img"
+                      class="pcard-img absolute inset-0 h-full w-full object-cover"
                       src={project.image}
                       alt={`${project.name} case study cover`}
                     />
-                    <div class="pcard-img-overlay" />
+                    <div class="pcard-img-overlay absolute inset-0 bg-gradient-to-tr from-black/55 via-transparent to-black/25" />
                   </>
                 ) : null}
-                <div class="p-arrow" aria-hidden="true" style="z-index:3;">
+                <div class="p-arrow absolute right-4 top-4 z-[3] inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-black/25 text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path
                       d="M2 12L12 2M12 2H4M12 2V10"
@@ -211,17 +242,10 @@ function normalizeLink(link?: string) {
       }
     </div>
 
-    <div
-      class="pdf-strip"
-      style="margin-top:48px;padding-top:48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;"
-    >
+    <div class="pdf-strip mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-zinc-300/70 pt-12 dark:border-white/10">
       <div>
-        <p
-          style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;"
-        >
-          Interested in my work?
-        </p>
-        <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+        <p class="mb-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Interested in my work?</p>
+        <p class="max-w-[52ch] text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           Feel free to contact me on WhatsApp to request the PDF and discuss how
           I can help your business with web technology and digital solutions.
         </p>
@@ -230,7 +254,7 @@ function normalizeLink(link?: string) {
         href="https://wa.me/6281377262298?text=Hi%20Refdi%2C%20I%20would%20like%20to%20request%20your%20portfolio%20PDF%20and%20discuss%20potential%20collaboration."
         target="_blank"
         rel="noopener"
-        class="cv-btn"
+        class="cv-btn inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-[11px] uppercase tracking-[0.08em] text-zinc-700 transition hover:-translate-y-0.5 hover:border-zinc-900 hover:bg-zinc-900 hover:text-zinc-100 dark:border-white/10 dark:text-zinc-300 dark:hover:border-zinc-100 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
       >
         Contact Me
         <svg
@@ -250,35 +274,37 @@ function normalizeLink(link?: string) {
   </section>
 
   <!-- ==================== ABOUT ==================== -->
-  <section id="about">
-    <div class="s-header">
+  <section id="about" class="px-5 pb-20 md:px-11 md:pb-28">
+    <div class="s-header mb-10">
       <div>
-        <p class="s-label">My story</p>
-        <h2 class="s-title"><span class="tl"><span>About</span></span></h2>
+        <p class="s-label mb-2 text-[11px] uppercase tracking-[0.14em] text-zinc-500">My story</p>
+        <h2 class="s-title font-display text-[clamp(40px,6vw,74px)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+          <span class="tl block overflow-hidden"><span class="block translate-y-[110%]">About</span></span>
+        </h2>
       </div>
     </div>
 
-    <div class="about-grid">
+    <div class="about-grid grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="about-bio">
-        <p>
+        <p class="mb-5 text-[15px] leading-[1.8] text-zinc-700 dark:text-zinc-300">
           <strong>Seven years of experience in web development</strong>,
           primarily using Laravel, with additional expertise in network
           infrastructure and business-focused digital solutions.
         </p>
 
-        <p>
+        <p class="mb-5 text-[15px] leading-[1.8] text-zinc-700 dark:text-zinc-300">
           <strong>My approach is solution-driven and efficiency-focused.</strong
           > I believe technology should simplify operations, reduce unnecessary costs,
           and create measurable business value.
         </p>
 
-        <p>
+        <p class="mb-5 text-[15px] leading-[1.8] text-zinc-700 dark:text-zinc-300">
           <strong>I work across the full implementation scope,</strong> from analyzing
           business needs to delivering ready-to-use solutions using AppSheet for rapid
           deployment and Metabase for instant dashboards and reporting.
         </p>
 
-        <p>
+        <p class="mb-5 text-[15px] leading-[1.8] text-zinc-700 dark:text-zinc-300">
           <strong>With an IT consultant mindset,</strong> I help businesses choose
           the right technology for the right problem, balancing performance, speed,
           cost efficiency, and long-term sustainability.
@@ -288,8 +314,7 @@ function normalizeLink(link?: string) {
           href="/CV_Muhammad_Refdi_Pasaribu.pdf"
           target="_blank"
           rel="noopener"
-          class="cv-btn"
-          style="margin-top:20px;"
+          class="cv-btn mt-5 inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-[11px] uppercase tracking-[0.08em] text-zinc-700 transition hover:-translate-y-0.5 hover:border-zinc-900 hover:bg-zinc-900 hover:text-zinc-100 dark:border-white/10 dark:text-zinc-300 dark:hover:border-zinc-100 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
         >
           View CV
           <svg
@@ -307,84 +332,84 @@ function normalizeLink(link?: string) {
         </a>
       </div>
 
-      <div class="about-side">
-        <div>
-          <h3 class="detail-h">Experience</h3>
-          <ul class="exp-list">
-            <li class="exp-item">
-              <div class="ei-l">
-                <span class="ei-co">Barumun Palma Nauli</span>
-                <span class="ei-role">Software Developer</span>
+      <div class="about-side grid gap-5">
+        <div class="rounded-2xl border border-zinc-300/70 bg-white/50 p-5 dark:border-white/10 dark:bg-white/[0.02]">
+          <h3 class="detail-h mb-4 text-xs uppercase tracking-[0.12em] text-zinc-500">Experience</h3>
+          <ul class="exp-list divide-y divide-zinc-300/70 dark:divide-white/10">
+            <li class="exp-item flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <div class="ei-l flex flex-col gap-0.5">
+                <span class="ei-co text-sm font-semibold">Barumun Palma Nauli</span>
+                <span class="ei-role text-[13px] text-zinc-600 dark:text-zinc-400">Software Developer</span>
               </div>
-              <span class="ei-yr">2026 - Present</span>
+              <span class="ei-yr text-xs uppercase tracking-[0.1em] text-zinc-500">2026 - Present</span>
             </li>
 
-            <li class="exp-item">
-              <div class="ei-l">
-                <span class="ei-co">CV Mujio Punakawan</span>
-                <span class="ei-role">Web Developer</span>
+            <li class="exp-item flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <div class="ei-l flex flex-col gap-0.5">
+                <span class="ei-co text-sm font-semibold">CV Mujio Punakawan</span>
+                <span class="ei-role text-[13px] text-zinc-600 dark:text-zinc-400">Web Developer</span>
               </div>
-              <span class="ei-yr">2022 - 2026</span>
+              <span class="ei-yr text-xs uppercase tracking-[0.1em] text-zinc-500">2022 - 2026</span>
             </li>
 
-            <li class="exp-item">
-              <div class="ei-l">
-                <span class="ei-co">SkillFactory.id</span>
-                <span class="ei-role">Frontend Web Developer</span>
+            <li class="exp-item flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <div class="ei-l flex flex-col gap-0.5">
+                <span class="ei-co text-sm font-semibold">SkillFactory.id</span>
+                <span class="ei-role text-[13px] text-zinc-600 dark:text-zinc-400">Frontend Web Developer</span>
               </div>
-              <span class="ei-yr">2021</span>
+              <span class="ei-yr text-xs uppercase tracking-[0.1em] text-zinc-500">2021</span>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="detail-h">Certifications</h3>
+        <div class="rounded-2xl border border-zinc-300/70 bg-white/50 p-5 dark:border-white/10 dark:bg-white/[0.02]">
+          <h3 class="detail-h mb-4 text-xs uppercase tracking-[0.12em] text-zinc-500">Certifications</h3>
           <ul class="awards-list">
-            <li class="award-item">
-              <div class="aw-l">
-                <span class="aw-title"
+            <li class="award-item flex items-start justify-between gap-4">
+              <div class="aw-l flex flex-col gap-1">
+                <span class="aw-title text-sm font-semibold"
                   >RH124: Red Hat Enterprise Linux System Administration I</span
                 >
-                <span class="aw-issuer"
+                <span class="aw-issuer text-[13px] text-zinc-600 dark:text-zinc-400"
                   >Red Hat Academy · Universitas Mikroskil</span
                 >
               </div>
-              <span class="aw-yr">Jul 2025</span>
+              <span class="aw-yr text-xs uppercase tracking-[0.1em] text-zinc-500">Jul 2025</span>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="detail-h">Skills</h3>
-          <div class="skills-row">
-            <span class="skill-pill">Laravel Development</span>
-            <span class="skill-pill">Full-Stack Development</span>
-            <span class="skill-pill">Web Application Development</span>
-            <span class="skill-pill">Enterprise Applications</span>
-            <span class="skill-pill">Network Infrastructure</span>
-            <span class="skill-pill">AppSheet Development</span>
-            <span class="skill-pill">Metabase Dashboard</span>
-            <span class="skill-pill">PostgreSQL</span>
-            <span class="skill-pill">Database Management</span>
-            <span class="skill-pill">WordPress</span>
-            <span class="skill-pill">Search Engine Optimization</span>
-            <span class="skill-pill">Vue.js</span>
-            <span class="skill-pill">Business Process Automation</span>
-            <span class="skill-pill">Cost Efficiency Strategy</span>
+        <div class="rounded-2xl border border-zinc-300/70 bg-white/50 p-5 dark:border-white/10 dark:bg-white/[0.02]">
+          <h3 class="detail-h mb-4 text-xs uppercase tracking-[0.12em] text-zinc-500">Skills</h3>
+          <div class="skills-row flex flex-wrap gap-2">
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Laravel Development</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Full-Stack Development</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Web Application Development</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Enterprise Applications</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Network Infrastructure</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">AppSheet Development</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Metabase Dashboard</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">PostgreSQL</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Database Management</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">WordPress</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Search Engine Optimization</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Vue.js</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Business Process Automation</span>
+            <span class="skill-pill rounded-full border border-zinc-300/80 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-zinc-600 dark:border-white/10 dark:text-zinc-400">Cost Efficiency Strategy</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ==================== CONTACT ==================== -->
-    <section id="contact">
-      <p class="s-label">Get in touch</p>
+    <section id="contact" class="mt-20 border-t border-zinc-300/70 pt-16 dark:border-white/10">
+      <p class="s-label mb-3 text-[11px] uppercase tracking-[0.14em] text-zinc-500">Get in touch</p>
 
-      <div class="contact-headline">
-        <span class="tl"><span>Say hi!</span></span>
-        <span class="tl">
+      <div class="contact-headline mb-10 font-display text-[clamp(44px,8vw,116px)] font-extrabold leading-[0.88] tracking-[-0.04em]">
+        <span class="tl block overflow-hidden"><span class="block translate-y-[110%]">Say hi!</span></span>
+        <span class="tl block overflow-hidden">
           <span
-            ><a href="mailto:mhdrefdi@proton.me" data-cursor="hi"
+            ><a href="mailto:mhdrefdi@proton.me" data-cursor="hi" class="transition-colors hover:text-orange-500"
               >Let's talk <svg
                 width="0.7em"
                 height="0.7em"
@@ -404,12 +429,12 @@ function normalizeLink(link?: string) {
         </span>
       </div>
 
-      <div class="contact-footer">
-        <div class="cf-left">
-          <div class="cf-email-row">
-            <p>mhdrefdi@proton.me</p>
+      <div class="contact-footer flex flex-wrap items-start justify-between gap-6">
+        <div class="cf-left space-y-1">
+          <div class="cf-email-row flex items-center gap-2">
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">mhdrefdi@proton.me</p>
             <button
-              class="copy-btn"
+              class="copy-btn inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:border-zinc-900 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-400 dark:hover:border-zinc-100 dark:hover:text-zinc-100"
               id="copyEmailBtn"
               aria-label="Copy email address"
             >
@@ -428,20 +453,27 @@ function normalizeLink(link?: string) {
               </svg>
             </button>
           </div>
-          <p>Medan, Indonesia</p>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">Medan, Indonesia</p>
         </div>
-        <div class="cf-right">
-          <a href="mailto:mhdrefdi@proton.me" data-cursor="hi">Email</a>
+        <div class="cf-right flex items-center gap-6">
+          <a
+            href="mailto:mhdrefdi@proton.me"
+            data-cursor="hi"
+            class="text-[11px] uppercase tracking-[0.1em] text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Email
+          </a>
           <a
             href="https://www.linkedin.com/in/mhdrefdi/"
             target="_blank"
             rel="noopener"
-            data-cursor="hi">LinkedIn</a
+            data-cursor="hi"
+            class="text-[11px] uppercase tracking-[0.1em] text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">LinkedIn</a
           >
         </div>
       </div>
 
-      <p class="copy">© 2026 M. Refdi Pasaribu · Fullstack Engineer</p>
+      <p class="copy mt-10 text-[11px] uppercase tracking-[0.1em] text-zinc-500">© 2026 M. Refdi Pasaribu · Fullstack Engineer</p>
     </section>
   </section>
 

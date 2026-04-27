@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Syne", system-ui, sans-serif;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pill-bounce: pill-bounce 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pill-bounce {
+    0% {
+      transform: scale(1, 1);
+    }
+    18% {
+      transform: scale(1.14, 0.86);
+    }
+    38% {
+      transform: scale(0.93, 1.07);
+    }
+    58% {
+      transform: scale(1.05, 0.96);
+    }
+    78% {
+      transform: scale(0.98, 1.02);
+    }
+    100% {
+      transform: scale(1, 1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-stone-100 font-sans text-zinc-900 antialiased transition-colors duration-300 dark:bg-[#0C0C0B] dark:text-[#EDEDE8];
+    cursor: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    cursor: none !important;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+}
+
+@media (pointer: coarse) {
+  *,
+  *::before,
+  *::after {
+    cursor: auto !important;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .cursor {
+    display: none !important;
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.copy-btn.copied {
+  @apply border-orange-500 bg-orange-600 text-white;
+}
+
+body.is-hovering .cursor-arrow {
+  @apply -rotate-12 scale-[0.92];
+}
+
+body.is-hovering .cursor-label {
+  @apply bg-orange-600 text-white animate-pill-bounce;
+}
+
+body.is-hovering .cursor-label-dot {
+  @apply bg-white/60;
+}

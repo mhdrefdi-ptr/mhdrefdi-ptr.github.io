@@ -36,7 +36,7 @@
     });
 
     // Hover states - interactive targets
-    document.querySelectorAll('a, button, .pcard:not(.pcard--wip)').forEach(el => {
+    document.querySelectorAll('a, button, .pcard').forEach(el => {
       el.addEventListener('mouseenter', () => {
         document.body.classList.add('is-hovering');
         const t = document.getElementById('cursorLabelText');
