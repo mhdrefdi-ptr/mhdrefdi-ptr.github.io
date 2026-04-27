@@ -3,6 +3,11 @@ import { getCollection } from "astro:content";
 
 const [workEntry] = await getCollection("work");
 const projects = workEntry?.data.projects ?? [];
+function rel(path?: string) {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return path.startsWith("/") ? path.slice(1) : path;
+}
 
 function normalizeLink(link?: string) {
   if (!link) return "#";
@@ -187,7 +192,7 @@ function normalizeLink(link?: string) {
                   <>
                     <img
                       class="pcard-img"
-                      src={project.image}
+                      src={rel(project.image)}
                       alt={`${project.name} case study cover`}
                     />
                     <div class="pcard-img-overlay" />
@@ -285,7 +290,7 @@ function normalizeLink(link?: string) {
         </p>
 
         <a
-          href="/CV_Muhammad_Refdi_Pasaribu.pdf"
+          href={rel("/CV_Muhammad_Refdi_Pasaribu.pdf")}
           target="_blank"
           rel="noopener"
           class="cv-btn"
